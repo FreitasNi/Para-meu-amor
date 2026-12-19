@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1 Ano de Nós</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf6f0;
+      --paper: #fffaf5;
+      --text: #3a2e2b;
+      --accent: #d46a7a;
+      --soft: #f6d8dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fdf2ee 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px 80px;
+    }
+
+    /* Corações flutuando ao fundo */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--accent);
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Tela de abertura (envelope/cartão) */
+    .cover {
+      position: fixed;
+      inset: 0;
+      background: rgba(253, 242, 238, 0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .cat-bounce {
+      font-size: 4rem;
+      animation: bounceCat 2.2s ease-in-out infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes bounceCat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .cover p {
+      font-style: italic;
+      color: #6b5651;
+      margin-bottom: 24px;
+    }
+
+    .open-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(212, 106, 122, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(212, 106, 122, 0.4);
+    }
+
+    /* Carta */
+    .letter-card {
+      position: relative;
+      z-index: 1;
+      background: var(--paper);
+      max-width: 680px;
+      width: 100%;
+      padding: 48px 38px;
+      border-radius: 18px;
+      box-shadow: 0 14px 40px rgba(90, 62, 56, 0.08);
+      border: 1px solid var(--soft);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+    }
+
+    .letter-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--soft);
+    }
+
+    .letter-header .tiny-cats {
+      font-size: 1.5rem;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
+
+    .letter-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--accent);
+    }
+
+    .letter-body p {
+      line-height: 1.85;
+      font-size: 1.04rem;
+      margin-bottom: 22px;
+      text-align: justify;
+    }
+
+    .letter-body .closing {
+      margin-top: 28px;
+      text-align: center;
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--accent);
+    }
+
+    /* Gatinho fofo no canto inferior */
+    .corner-cat {
+      position: fixed;
+      bottom: 14px;
+      right: 18px;
+      font-size: 2.2rem;
+      z-index: 5;
+      cursor: pointer;
+      animation: wiggle 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-8deg); }
+      75% { transform: rotate(8deg); }
+    }
+
+    /* Explosão de corações ao clicar no gatinho */
+    .pop-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.2rem;
+      z-index: 20;
+      animation: popUp 1s ease-out forwards;
+    }
+
+    @keyframes popUp {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(var(--dx), -90px) scale(1.3); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .letter-card {
+        padding: 32px 22px;
+      }
+      .letter-body p {
+        font-size: 1rem;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-container" id="hearts"></div>
+
+  <div class="cover" id="cover">
+    <div class="cat-bounce">🐱💌</div>
+    <h1>Para o meu amor</h1>
+    <p>Um ano de nós</p>
+    <button class="open-btn" onclick="abrirCarta()">Abrir carta</button>
+  </div>
+
+  <main class="letter-card" id="letter">
+    <header class="letter-header">
+      <div class="tiny-cats">🐾 💕 🐾</div>
+      <h2>Nosso primeiro ano</h2>
+    </header>
+
+    <section class="letter-body">
+      <p>Bom, meu amor, acho que, primeiramente, eu quero parabenizar a nós por um ano de namoro. Como eu te falei ontem (estou escrevendo esta carta no sábado), este ano eu aprendi muitas coisas: coisas envolvendo o meu trabalho, a minha fé e, principalmente, a minha vida pessoal como um todo. Neste ano de 2026, Deus me deu a oportunidade de passar os dias tendo uma pessoa tão maravilhosa ao meu lado. Já te falei isso algumas vezes, mas eu realmente sinto que, no nosso relacionamento, eu sou o mais sortudo. Durante grande parte da minha vida, eu ficava em um processo que acabava afastando as pessoas de mim — ou algumas pessoas se afastavam —, mas, em um mar de trevas, você brilhou como uma luz no fim do túnel (acho que já fiz essa analogia este ano para você, mas nesta carta ela cabe). Eu realmente não tinha perspectiva nenhuma sobre uma vida amorosa; até então, minhas relações tinham sido curtas. Eu me achava um cara bobo e sem nada de interessante para atrair a atenção de ninguém, o que me fazia achar que isso de se relacionar não era para mim. Depois que comecei a entrar mais a fundo na catequese e em uma vida religiosa mais regrada, a ideia de me tornar sacerdote se tornou bastante real — mas acabei deixando isso de lado por dois motivos: o primeiro era não querer usar o sacerdócio como apoio ou desculpa para me afastar da minha mãe e sair de casa; o segundo é que, no fundo do meu coração, eu estava gostando de uma pessoa. Quando estava junto dela, eu ficava muito feliz de ver que ela sorria com as minhas piadas ou brincadeiras, que ela sempre prestava atenção e me olhava com aqueles lindos olhos. Eu gostava muito de pensar que, mesmo sem conversa — e mesmo que você não ficasse perto de mim —, pelo menos em algum evento, missa ou o que fosse, eu pudesse te ver. Na minha mente vinham muitas coisas: “sou um cara mais velho, sou uma pessoa problemática, ela vai entrar em uma fase difícil” e, principalmente, “sou feio, sou bobo, ela nunca vai me ver assim”. Na minha cabeça, era estranho ela não ter um namorado. Eu até já pensava que você gostava de mim, mas não era uma certeza — talvez você não gostasse. Acho que um acontecimento que me fez ficar em choque foi quando ouvi as meninas falando de algum cara com quem você estava conversando, algo assim, e pensei: “já era, alguém foi mais corajoso que eu”. No Summer Beats, eu estava conformado com essa ideia, mas mesmo assim queria ficar perto de você — ainda mais quando te vi calada, eu senti que, mesmo sem saber ao certo o que fazer, precisava ficar ali do seu lado. Depois disso, me senti tão alegre por ter te “protegido” daquela tempestade na ida para casa.</p>
+
+      <p>Durante os primeiros meses de namoro, eu sempre ficava pensando no que devia fazer para ser um bom namorado. O que eu achava que precisava ser feito era te dar presentes e mandar mensagem — até hoje não são coisas que deixei de fazer por você, mas eu tinha um pensamento muito raso do que é ser um bom namorado. Depois que dei a aliança, fiquei pensando muito se não fui apressado, se talvez devesse ter esperado mais meses ou até anos, mas eu senti que precisava demonstrar que estou disposto a querer passar o resto da minha vida com você. Acho que é isso que a aliança de namoro representa: a vontade, o desejo de querer alcançar o matrimônio, porque a aliança de casamento representa a decisão desse desejo.</p>
+
+      <p>Durante a metade do nosso namoro, só me passava o medo de cometer algo errado, de fazer algo que te magoasse, que fizesse você ficar com raiva, rancor ou decepcionada comigo. Depois de um tempo, eu realmente errei e me senti muito mal por conta daquele beijo — principalmente porque, revendo o que te disse depois, acho que não fui um bom ouvinte. Eu pensava que, em um relacionamento, um beijo de língua era algo normal, que todos os casais faziam esse tipo de coisa e etc., mas não é assim que as coisas funcionam. Quando faço as coisas pensando apenas no meu próprio prazer ou para suprir só as minhas necessidades, deixo de lado a beleza do que é viver um namoro. Eu amo a sua presença, amo conversar com você até de madrugada e amo te beijar; amo ficar perto do seu pescoço, bater o meu nariz no seu como dois coelhinhos, te fazer cócegas, ficar abraçado com você — mas também amo o seu sorriso, o seu olhar, quando você me manda mensagem e quando fala que vai ficar tudo bem. Eu te amo tanto! Depois de um tempo, entendi que um relacionamento é uma mistura de coisas: podem haver abraços e carícias, mas, quando vejo isso como algo mais importante do que um “Deus sabe de todas as coisas” ou do que você me falar “vai ficar tudo bem”, isso mostra como fui menino. Como você falou ontem (lembrando que estou fazendo esta carta no sábado, hein!), ainda existe muita coisa que estou descobrindo do meu corpo, e eu não quero me aproveitar de você para sanar desejos e prazeres carnais — há coisas para as quais ainda não é o tempo nem o momento certo. Essa resposta sobre o beijo de língua é para tentar apagar um pouco das besteiras que falei depois do ocorrido.</p>
+
+      <p>Agora, nestes últimos meses, acho que foi o tempo mais difícil — não só no nosso relacionamento, mas um dos momentos mais difíceis da minha vida. Sou uma pessoa que, infelizmente, não se sente segura para falar sobre a vida, os medos e os desejos. Sinto que, sempre que falo sobre o meu dia para alguém, a pessoa só pensa “ele tá reclamando disso, a minha vida é mil vezes pior”, ou que estou me fazendo de coitado ou me vitimizando. Eu erro muito na minha vida, mas Deus sabe o quanto tento melhorar, e eu sou humano. Durante parte do nosso relacionamento, não me sentia aberto para falar de certas coisas com você. Sei que eu dizia ser um livro aberto e coisas do tipo — o que não é uma inverdade, pois tudo o que você me perguntar eu não tenho medo de contar —, mas o problema é esse: não tenho coragem de falar sem que me perguntem. Nesses últimos meses, me senti um otário por ser frio com você, por não te dar atenção, por às vezes não estar presente, por implicar por coisa boba. Meu amor, fico tão feliz por, mesmo com tanta coisa — porque sei que sou um cara complicado —, você não ter querido terminar esse relacionamento, nem começar a me evitar ou tentar não se importar comigo. Como já disse, sou um cara muito agradecido a Deus por ter uma mulher tão linda, meiga, carinhosa, cheirosa, engraçada, divertida, corajosa (tirando lidar com baratas), estilosa, inteligente, esforçada, dedicada, que ama a família, que ama a Deus e que busca a santidade.</p>
+
+      <p class="closing">Amar não é um sentimento, é uma escolha — e sou um cara muito feliz por fazer essa escolha todos os dias. 🤍</p>
+    </section>
+  </main>
+
+  <div class="corner-cat" id="cornerCat" title="Clique em mim!">🐾</div>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+    const emojis = ['❤', '💕', '💖', '💗', '🤍'];
+
+    function criarCoracaoFundo() {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart';
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+      const duration = 7 + Math.random() * 6;
+      heart.style.animationDuration = duration + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    setInterval(criarCoracaoFundo, 700);
+
+    function abrirCarta() {
+      document.getElementById('cover').classList.add('hidden');
+      document.getElementById('letter').classList.add('visible');
+    }
+
+    document.getElementById('cornerCat').addEventListener('click', (e) => {
+      for (let i = 0; i < 6; i++) {
+        const pop = document.createElement('span');
+        pop.className = 'pop-heart';
+        pop.textContent = Math.random() > 0.4 ? '💕' : '🐱';
+        pop.style.left = e.clientX + 'px';
+        pop.style.top = e.clientY + 'px';
+        pop.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 1000);
+      }
+    });
+  </script>
+</body>
+</html>
